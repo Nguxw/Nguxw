@@ -1,0 +1,59 @@
+name: Refresh Contribution City
+
+on:
+  schedule:
+    # Asia/Shanghai 02:17, 08:17, 14:17 and 20:17, away from the top of the hour.
+    - cron: '17 0,6,12,18 * * *'
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/refresh-city.yml'
+      - 'tools/city.mjs'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh-contribution-city
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    if: github.repository == 'Nguxw/Nguxw' && github.ref_name == github.event.repository.default_branch && github.ref_type == 'branch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+      - name: Refresh public contribution artwork
+        run: |
+          set -euo pipefail
+          if ! grep -q 'assets/city.svg' README.md; then
+            echo 'The selected README has no city. Skipping.'
+            exit 0
+          fi
+          node tools/city.mjs
+          python3 - <<'PY'
+          import xml.etree.ElementTree as ET
+          for file in ['assets/city.svg', 'assets/still/city.svg']:
+              svg = ET.parse(file).getroot()
+              if svg.tag != '{http://www.w3.org/2000/svg}svg':
+                  raise ValueError('Unexpected file format: ' + file)
+          PY
+          git add -- assets/city.svg assets/still/city.svg README.md
+          if git ls-files --error-unmatch variants/folded.md >/dev/null 2>&1; then
+            git add -- variants/folded.md
+          fi
+          if git diff --cached --quiet; then
+            echo 'No new contribution data.'
+            exit 0
+          fi
+          git diff --cached --check
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Refresh contribution skyline'
+          git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"

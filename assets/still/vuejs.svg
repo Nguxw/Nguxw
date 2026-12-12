@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="84" height="86" viewBox="0 0 84 86" role="img" aria-label="Vue">
+<title>Vue</title>
+<defs>
+ <linearGradient id="wall" x2="0" y2="1"><stop stop-color="#495572"/><stop offset=".74" stop-color="#222844"/><stop offset="1" stop-color="#090d21"/></linearGradient>
+ <linearGradient id="cap" x2=".15" y2="1"><stop stop-color="#2a344d"/><stop offset=".55" stop-color="#161d32"/><stop offset="1" stop-color="#1a2138"/></linearGradient>
+ <radialGradient id="glow" cx=".5" cy="1" r=".71"><stop stop-color="#78e9a8" stop-opacity=".82"/><stop offset="1" stop-color="#78e9a8" stop-opacity="0"/></radialGradient>
+ <linearGradient id="rim" x2="0" y2="1"><stop stop-color="#64728a"/><stop offset=".32" stop-color="#404d6a"/><stop offset="1" stop-color="#78e9a8" stop-opacity=".45"/></linearGradient>
+</defs>
+<style>
+.label{fill:#eaf1ff}
+.halo{opacity:.3}
+
+</style>
+<rect x="1" y="4" width="82" height="78" rx="11" fill="url(#wall)" stroke="#111733"/>
+<rect x="1" y="6" width="82" height="75" rx="10" fill="none" stroke="#78e9a8" stroke-opacity=".72" stroke-width="1.3"/>
+<rect x="3" y="2" width="78" height="72" rx="10" stroke="url(#rim)" fill="url(#cap)"/>
+<path d="M4 60h76v11q0 10-10 10H14Q4 81 4 71z" fill="url(#glow)" class="halo"/>
+<path d="M24 78h36" stroke="#78e9a8" stroke-width="2" opacity=".76" stroke-linecap="round"/>
+<g transform="translate(0 -1)" class="brand"><svg x="24" y="11" width="36" height="36" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><path d="M0 8.934l49.854.158 14.167 24.47 14.432-24.47L128 8.935l-63.834 110.14zm126.98.637l-24.36.02-38.476 66.053L25.691 9.592.942 9.572l63.211 107.89zm-25.149-.008l-22.745.168-15.053 24.647L49.216 9.73l-22.794-.168 37.731 64.476zm-75.834-.17l23.002.009m-23.002-.01l23.002.01" fill="none"/><path d="M25.997 9.393l23.002.009L64.035 34.36 79.018 9.404 102 9.398 64.15 75.053z" fill="#35495e"/><path d="M.91 9.569l25.067-.172 38.15 65.659L101.98 9.401l25.11.026-62.966 108.06z" fill="#41b883"/></svg></g>
+<text class="label" text-anchor="middle" x="42" y="65" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-weight="500" font-size="11.6">Vue</text>
+</svg>
